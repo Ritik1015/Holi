@@ -6,20 +6,24 @@
 <title>Happy Holi Bhavya ❤️</title>
 
 <style>
+
 body{
     margin:0;
-    padding:0;
     overflow:hidden;
     font-family: 'Segoe UI', sans-serif;
     text-align:center;
-    background: linear-gradient(-45deg, #ff0080, #ff8c00, #40e0d0, #ff0080);
-    background-size: 400% 400%;
-    animation: gradientBG 10s ease infinite;
+    color:white;
+    background: linear-gradient(-45deg, 
+        #ff0080, #ff4d00, #ffd700, #00ffcc, #0099ff, #9933ff, #ff0080);
+    background-size: 800% 800%;
+    animation: gradientBG 12s ease infinite;
 }
 
 @keyframes gradientBG{
     0%{background-position:0% 50%;}
+    25%{background-position:50% 100%;}
     50%{background-position:100% 50%;}
+    75%{background-position:50% 0%;}
     100%{background-position:0% 50%;}
 }
 
@@ -28,114 +32,154 @@ body{
     top:50%;
     left:50%;
     transform:translate(-50%,-50%);
-    color:white;
     width:90%;
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translate(-50%,-40%);}
+    to{opacity:1; transform:translate(-50%,-50%);}
 }
 
 h1{
     font-size:3rem;
-    text-shadow:2px 2px 10px black;
+    text-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+h2{
+    margin-top:-10px;
 }
 
 p{
     font-size:1.2rem;
-    margin-top:15px;
-    text-shadow:1px 1px 5px black;
-}
-
-.balloon{
-    width:80px;
-    height:100px;
-    border-radius:50%;
-    position:absolute;
-    bottom:-150px;
-    cursor:pointer;
-    animation: float 8s linear infinite;
-}
-
-@keyframes float{
-    0%{transform:translateY(0);}
-    100%{transform:translateY(-120vh);}
-}
-
-.colorSplash{
-    position:absolute;
-    width:20px;
-    height:20px;
-    border-radius:50%;
-    animation: splash 1s ease-out forwards;
-}
-
-@keyframes splash{
-    0%{transform:scale(1); opacity:1;}
-    100%{transform:scale(8); opacity:0;}
+    margin-top:20px;
+    line-height:1.8;
+    text-shadow:0 0 10px black;
 }
 
 button{
-    padding:10px 20px;
-    border:none;
-    background:white;
-    color:black;
+    margin-top:25px;
+    padding:12px 25px;
     font-size:1rem;
-    border-radius:20px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff0080;
     cursor:pointer;
-    margin-top:20px;
+    font-weight:bold;
+    box-shadow:0 0 20px white;
 }
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.balloon{
+    width:70px;
+    height:90px;
+    border-radius:50%;
+    position:absolute;
+    bottom:-120px;
+    cursor:pointer;
+    animation: floatUp 10s linear infinite;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0);}
+    to{transform:translateY(-120vh);}
+}
+
+.splash{
+    position:absolute;
+    width:25px;
+    height:25px;
+    border-radius:50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+    from{transform:scale(1); opacity:1;}
+    to{transform:scale(10); opacity:0;}
+}
+
+.instruction{
+    position:absolute;
+    right:20px;
+    top:20px;
+    font-size:0.9rem;
+    opacity:0.8;
+    text-shadow:0 0 5px black;
+}
+
+.footer{
+    position:absolute;
+    bottom:20px;
+    width:100%;
+    font-size:0.9rem;
+    opacity:0.8;
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="container">
-    <h1>🌸 Happy Holi Bhavya 🌸</h1>
-    <h2>From Dudu ❤️</h2>
-    <p>
-        Iss Holi par saare purane gile-shikwe bhool jaate hain...  
-        Jo galtiyan hui unhe rangon me baha dete hain...  
-        Maaf kar do agar kabhi hurt kiya ho ❤️  
-        Aaj se ek nayi shuruaat karte hain...  
-        Tumhara dudu hamesha tumhare saath hai 💖  
-    </p>
-    <button onclick="playMusic()">Click Here & Feel the Rang ❤️</button>
+<div class="instruction">
+🎈 Click on balloons
 </div>
 
-<audio id="bgMusic" src="song.mp3"></audio>
+<div class="container">
+    <h1>🌸 HAPPY HOLI BHAVYA 🌸</h1>
+    <h2>From Your Dudu ❤️</h2>
+
+    <p>
+        Iss rangon ke tyohar par, saare purane gile-shikwe mita dete hain... <br>
+        Jo galtiyan hui unhe gulal ki tarah hawa mein uda dete hain... <br>
+        Agar kabhi anjaane mein hurt kiya ho toh dil se maaf kar dena ❤️ <br>
+        Aaj se ek nayi shuruaat karte hain — sirf pyaar, hasi aur saath ke rangon ke saath 💖 <br>
+        Har Holi tumhare saath ho… bas yehi dua hai meri 🌈✨ <br><br>
+        Tum meri sabse khoobsurat Holi ho Bhavya 💕
+    </p>
+
+    <button onclick="startHoli()">Click Here & Spread the Rang 💕</button>
+</div>
+
+<div class="footer">
+Made with Love by Dudu 💘
+</div>
+
+<audio id="music" src="song.mp3"></audio>
 
 <script>
 
-function playMusic(){
-    document.getElementById("bgMusic").play();
+function startHoli(){
+    document.getElementById("music").play();
 }
 
 function createBalloon(){
     const balloon=document.createElement("div");
-    balloon.classList.add("balloon");
+    balloon.className="balloon";
     balloon.style.left=Math.random()*100+"vw";
     balloon.style.background=`hsl(${Math.random()*360},100%,60%)`;
     
     balloon.onclick=function(e){
-        burst(balloon, e);
+        for(let i=0;i<25;i++){
+            const splash=document.createElement("div");
+            splash.className="splash";
+            splash.style.left=e.pageX+"px";
+            splash.style.top=e.pageY+"px";
+            splash.style.background=`hsl(${Math.random()*360},100%,50%)`;
+            document.body.appendChild(splash);
+            setTimeout(()=>splash.remove(),1000);
+        }
+        balloon.remove();
     }
 
     document.body.appendChild(balloon);
-
-    setTimeout(()=>{balloon.remove()},8000);
+    setTimeout(()=>balloon.remove(),10000);
 }
 
-function burst(balloon,e){
-    for(let i=0;i<15;i++){
-        const splash=document.createElement("div");
-        splash.classList.add("colorSplash");
-        splash.style.left=e.pageX+"px";
-        splash.style.top=e.pageY+"px";
-        splash.style.background=`hsl(${Math.random()*360},100%,50%)`;
-        document.body.appendChild(splash);
-        setTimeout(()=>{splash.remove()},1000);
-    }
-    balloon.remove();
-}
-
-setInterval(createBalloon,800);
+setInterval(createBalloon,600);
 
 </script>
 
