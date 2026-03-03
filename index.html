@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Holi Bhavya ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    font-family: 'Segoe UI', sans-serif;
+    text-align:center;
+    background: linear-gradient(-45deg, #ff0080, #ff8c00, #40e0d0, #ff0080);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    color:white;
+    width:90%;
+}
+
+h1{
+    font-size:3rem;
+    text-shadow:2px 2px 10px black;
+}
+
+p{
+    font-size:1.2rem;
+    margin-top:15px;
+    text-shadow:1px 1px 5px black;
+}
+
+.balloon{
+    width:80px;
+    height:100px;
+    border-radius:50%;
+    position:absolute;
+    bottom:-150px;
+    cursor:pointer;
+    animation: float 8s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-120vh);}
+}
+
+.colorSplash{
+    position:absolute;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    animation: splash 1s ease-out forwards;
+}
+
+@keyframes splash{
+    0%{transform:scale(1); opacity:1;}
+    100%{transform:scale(8); opacity:0;}
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    background:white;
+    color:black;
+    font-size:1rem;
+    border-radius:20px;
+    cursor:pointer;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🌸 Happy Holi Bhavya 🌸</h1>
+    <h2>From Dudu ❤️</h2>
+    <p>
+        Iss Holi par saare purane gile-shikwe bhool jaate hain...  
+        Jo galtiyan hui unhe rangon me baha dete hain...  
+        Maaf kar do agar kabhi hurt kiya ho ❤️  
+        Aaj se ek nayi shuruaat karte hain...  
+        Tumhara dudu hamesha tumhare saath hai 💖  
+    </p>
+    <button onclick="playMusic()">Click Here & Feel the Rang ❤️</button>
+</div>
+
+<audio id="bgMusic" src="song.mp3"></audio>
+
+<script>
+
+function playMusic(){
+    document.getElementById("bgMusic").play();
+}
+
+function createBalloon(){
+    const balloon=document.createElement("div");
+    balloon.classList.add("balloon");
+    balloon.style.left=Math.random()*100+"vw";
+    balloon.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    
+    balloon.onclick=function(e){
+        burst(balloon, e);
+    }
+
+    document.body.appendChild(balloon);
+
+    setTimeout(()=>{balloon.remove()},8000);
+}
+
+function burst(balloon,e){
+    for(let i=0;i<15;i++){
+        const splash=document.createElement("div");
+        splash.classList.add("colorSplash");
+        splash.style.left=e.pageX+"px";
+        splash.style.top=e.pageY+"px";
+        splash.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        document.body.appendChild(splash);
+        setTimeout(()=>{splash.remove()},1000);
+    }
+    balloon.remove();
+}
+
+setInterval(createBalloon,800);
+
+</script>
+
+</body>
+</html>
